@@ -1,0 +1,21 @@
+NOMBRE DEL PROYECTO: TiendaControl POS (Sistema de Inventario, Ventas y Vencimientos)
+
+1. PROBLEMA QUE RESUELVE
+El dueño o gerente de una tienda no tiene visibilidad en tiempo real de qué productos quedan en inventario, cuánto se vende en el día, si cuadra el dinero de la caja y qué mercancía está próxima a vencerse o dañarse, generando pérdidas económicas y desabastecimiento.
+
+2. USUARIOS Y ROLES
+- Gerente / Dueño (Administrador): Control total. Puede crear/editar productos, ingresar mercancía con fechas de vencimiento, ver el dashboard gerencial completo, consultar ventas diarias/mensuales, revisar cuadres de caja de cada cajero y ver alertas de productos próximos a dañarse.
+- Cajero (Operativo): Acceso restringido. Puede abrir/cerrar su turno de caja, registrar ventas rápidas (descontando inventario automáticamente) y consultar disponibilidad de productos. No puede modificar costos, borrar ventas ni ver reportes financieros globales.
+
+3. ALCANCE DEL MVP (PRODUCTO MÍNIMO VIABLE)
+- Gestión de Inventario y Lotes: Registro de productos con stock actual, stock mínimo y fecha de vencimiento.
+- Semáforo de Estado de Mercancía:
+  * Verde (Bueno): Vence en más de 15 días.
+  * Amarillo (Por dañar / Próximo a vencer): Vence en 15 días o menos.
+  * Rojo (Vencido / Dañado o Stock Agotado): Fecha superada o unidades en 0.
+- Punto de Venta (POS): Carrito de venta rápido para cajeros con cálculo de total y devuelta.
+- Control y Cuadre de Caja: Apertura con base inicial, suma automática de ventas en efectivo/transferencia y cierre de turno comparando el dinero esperado vs. el dinero físico contado.
+- Dashboard Gerencial: Vista ejecutiva con ventas del día, nivel de ventas, inventario disponible y alertas prioritarias de productos por dañarse.
+
+4. ESTILO VISUAL Y EMOCIONAL (VIBE)
+Interfaz limpia, moderna, rápida y de alto contraste, diseñada para evitar errores en caja y facilitar decisiones rápidas al gerente. Paleta corporativa confiable (fondo gris muy claro, azul marino oscuro para navegación, verde esmeralda para estados óptimos/ventas, ámbar/naranja para alertas de vencimiento próximo y rojo coral para alertas críticas).

@@ -1,0 +1,13 @@
+MÓDULO 1: AUTENTICACIÓN, ROLES Y GESTIÓN DE INVENTARIO
+- Configurar conexión a Supabase con variables de entorno (.env).
+- Crear pantalla de Login y redirección según rol (Gerente vs. Cajero).
+- Construir módulo de Inventario (CRUD de productos) con cálculo automático del semáforo de estado ('bueno', 'por_danar', 'danado') según la fecha de vencimiento.
+
+MÓDULO 2: APERTURA DE CAJA, PUNTO DE VENTA (POS) Y CIERRE DE TURNO
+- Construir flujo de apertura de caja para cajeros.
+- Construir interfaz rápida de ventas (buscador, carrito, cálculo de cambio).
+- Programar descuento automático de stock en Supabase al confirmar venta y registro de cierre/cuadre de caja.
+
+MÓDULO 3: DASHBOARD GERENCIAL Y REPORTES DE CONTROL
+- Construir panel principal del Gerente con indicadores en tiempo real (ventas del día, nivel de ventas por gráfica, estado del inventario).
+- Implementar vista de alertas de productos próximos a dañarse y tabla de auditoría de cuadres de caja por cajero.

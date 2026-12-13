@@ -1,0 +1,19 @@
+1. INICIO DE SESIÓN (TODOS LOS USUARIOS)
+- Pantalla 1 (Login): El usuario ingresa correo y contraseña.
+- Validación: Si los campos están vacíos o son incorrectos, muestra alerta roja clara sin recargar la página.
+- Bifurcación por rol:
+  * Si es 'cajero' -> Redirige a Pantalla 2 (Apertura de Caja / Punto de Venta).
+  * Si es 'gerente' -> Redirige a Pantalla 4 (Dashboard Gerencial).
+
+2. FLUJO DEL CAJERO (VENTAS Y CUADRE)
+- Pantalla 2 (Estado de Caja): Si el cajero no tiene caja abierta, debe digitar el "Monto Base Inicial" y presionar "Abrir Turno".
+- Pantalla 3 (Punto de Venta - POS):
+  * Busca productos por nombre o código y los agrega al carrito.
+  * Validación de stock: Si intenta vender más unidades de las disponibles en inventario, el sistema bloquea el botón y avisa "Stock insuficiente".
+  * Al hacer clic en "Cobrar", elige método de pago, confirma la venta, se guarda en Supabase y se resta automáticamente el inventario.
+- Cierre de Caja: El cajero presiona "Cerrar Turno", escribe cuánto dinero físico contó en el cajón y confirma. El sistema calcula internamente si sobró, faltó o cuadró exacto y bloquea nuevas ventas hasta abrir otro turno.
+
+3. FLUJO DEL GERENTE (CONTROL TOTAL)
+- Pantalla 4 (Dashboard Principal): Muestra 4 tarjetas superiores (Ventas de Hoy, Productos en Buen Estado, Productos Por Dañarse, Diferencia en Cajas), una gráfica de nivel de ventas de la semana y una tabla de alertas urgentes (mercancía próxima a vencer).
+- Pantalla 5 (Gestión de Inventario): Tabla completa con filtros ("Todos", "Buenos", "Por dañar", "Agotados"). Botón "+ Nuevo Producto" y opción para registrar mermas o actualizar fechas de vencimiento.
+- Pantalla 6 (Auditoría de Cuadres de Caja): Historial de turnos abiertos y cerrados por cada cajero, mostrando base inicial, ventas registradas, efectivo reportado y diferencia (verde si es $0, rojo si falta dinero).
